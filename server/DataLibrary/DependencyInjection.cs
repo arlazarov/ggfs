@@ -12,8 +12,8 @@ public static partial class DependencyInjection
     {
         if (configuration.GetValue<bool>("UseInMemoryDatabase"))
         {
-            services.AddDbContext<AppDbContext>(options =>
-                options.UseInMemoryDatabase("Dealership"));
+            services.AddDbContext<AppDbContext>(
+                options => options.UseInMemoryDatabase("Dealership"));
         }
 
         services.AddScoped<IAppDbContext, AppDbContext>();

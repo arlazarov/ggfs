@@ -1,3 +1,5 @@
+using WebAPI.Common;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.RegisterServices();
@@ -10,6 +12,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseMiddleware<ExceptionMiddleware>();
 app.UseRouting();
 app.UseAuthorization();
 app.MapControllers();

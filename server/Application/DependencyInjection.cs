@@ -19,7 +19,10 @@ public static partial class DependencyInjection
     {
         services.AddMediatR(Assembly.GetExecutingAssembly());
         services.AddValidatorsFromAssembly(typeof(UserDtoValidator).Assembly);
-        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+        services.AddTransient(typeof(IPipelineBehavior<, >),
+                              typeof(ValidationBehavior<, >));
+        services.AddTransient(typeof(IPipelineBehavior<, >),
+                              typeof(MappingValidationBehavior<, >));
         services.AddAutoMapper(typeof(MappingProfile).Assembly);
         services.AddScoped<IDbValidator, DbValidator>();
         services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();

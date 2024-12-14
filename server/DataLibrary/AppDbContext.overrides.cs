@@ -9,7 +9,8 @@ public partial class AppDbContext
 {
     protected override void OnModelCreating(ModelBuilder builder)
     {
-        builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+        builder.ApplyConfigurationsFromAssembly(
+            Assembly.GetExecutingAssembly());
     }
 
     public override async Task<int> SaveChangesAsync(CancellationToken ct)
@@ -27,15 +28,15 @@ public partial class AppDbContext
             {
                 switch (entry.State)
                 {
-                    case EntityState.Added:
-                        trackable.DateCreated = Time.Now;
-                        trackable.DateModified = Time.Now;
-                        break;
-                    case EntityState.Modified:
-                        trackable.DateModified = Time.Now;
-                        break;
-                    default:
-                        break;
+                case EntityState.Added:
+                    trackable.DateCreated = Time.Now;
+                    trackable.DateModified = Time.Now;
+                    break;
+                case EntityState.Modified:
+                    trackable.DateModified = Time.Now;
+                    break;
+                default:
+                    break;
                 }
             }
         }

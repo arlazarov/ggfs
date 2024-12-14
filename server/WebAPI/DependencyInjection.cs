@@ -4,8 +4,9 @@ using DataLibrary;
 public static partial class DependencyInjection
 {
     public static WebApplicationBuilder RegisterServices(
-            this WebApplicationBuilder builder)
+        this WebApplicationBuilder builder)
     {
+
         builder.Services.AddDataLibrary(builder.Configuration);
         builder.Services.AddApplication(builder.Configuration);
         builder.Services.AddControllers();

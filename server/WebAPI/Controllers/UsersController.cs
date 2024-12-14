@@ -8,6 +8,6 @@ namespace WebAPI.Controllers;
 public class UsersController : BaseController
 {
     [HttpPost]
-    public async Task<IActionResult> CreateUser([FromBody] UserDto dto)
-        => await BasicAction<CreateUserCommand, int>(new CreateUserCommand(dto));
+    public async Task<IActionResult> CreateUser([FromBody] UserDto dto) =>
+        await Mediator.Send(new CreateUserCommand(dto));
 }

@@ -8,7 +8,7 @@ public class MappingProfile : Profile
 {
     public MappingProfile()
     {
-        CreateMap<UserDto, User>()
-            .ForMember(dest => dest.HashedPassword, opt => opt.Ignore());
+        CreateMap<UserDto, User>().ForMember(dest => dest.HashedPassword,
+                                             opt => opt.Ignore());
     }
 }
