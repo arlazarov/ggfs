@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebAPI", "WebAPI\WebAPI.csp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared", "Shared\Shared.csproj", "{2996DEDD-36E5-48BD-9DF7-BA40BC78D852}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests", "Tests\Tests.csproj", "{0A050891-3378-4B0E-A62F-5C4D1DA14584}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -42,5 +44,9 @@ Global
 		{2996DEDD-36E5-48BD-9DF7-BA40BC78D852}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2996DEDD-36E5-48BD-9DF7-BA40BC78D852}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2996DEDD-36E5-48BD-9DF7-BA40BC78D852}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A050891-3378-4B0E-A62F-5C4D1DA14584}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A050891-3378-4B0E-A62F-5C4D1DA14584}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A050891-3378-4B0E-A62F-5C4D1DA14584}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A050891-3378-4B0E-A62F-5C4D1DA14584}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

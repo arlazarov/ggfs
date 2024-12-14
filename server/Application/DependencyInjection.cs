@@ -1,9 +1,7 @@
 using System.Reflection;
 using Application.Common;
 using Application.Services;
-using Domain.Entities;
 using FluentValidation;
-using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

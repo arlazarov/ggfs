@@ -1,0 +1,7 @@
+{
+  "diagnosticMessages": false,
+  "maxParallelThreads": 1,
+  "parallelizeTestCollections": false,
+  "methodDisplay": "classAndMethod",
+  "appDomain": "denied"
+}
