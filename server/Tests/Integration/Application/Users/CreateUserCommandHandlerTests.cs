@@ -1,11 +1,8 @@
 using Application.Users;
-using Domain.Entities;
-using FluentAssertions;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
-using Moq;
 using Shared.Dtos.Users;
-using Tests.Mocks;
+
+namespace Tests.Integration.Users;
 
 public class CreateUserCommandHandlerTests
     : BaseCommandHandlerTests<CreateUserCommandHandler, CreateUserCommand, User>
@@ -15,22 +12,31 @@ public class CreateUserCommandHandlerTests
     public CreateUserCommandHandlerTests()
         : base((db, mapper) =>
                {
-                   var passwordHasherMock = PasswordHasherMock<User>.Create(
-                       "password123", "hashed_password");
+                   var passwordHasherMock = new Mock<IPasswordHasher<User>>();
                    return new CreateUserCommandHandler(
                        db, mapper, passwordHasherMock.Object);
                })
     {
-        _passwordHasherMock =
-            PasswordHasherMock<User>.Create("password123", "hashed_password");
+        _passwordHasherMock = new Mock<IPasswordHasher<User>>();
+        Handler = new CreateUserCommandHandler(DbContext, Mapper,
+                                               _passwordHasherMock.Object);
     }
+
     [Fact]
     public async Task Handle_ShouldReturnSuccess_WhenValidDataProvided()
     {
-        var userDto = new UserDto { Email = "test@example.com",
-                                    Password = "password123" };
-        var command = PrepareCommand(userDto);
+        _passwordHasherMock
+            .Setup(hasher =>
+                       hasher.HashPassword(It.IsAny<User>(), "password123"))
+            .Returns("hashed_password");
+
+        var createUserDto = new CreateUserDto { Email = "test@example.com",
+                                                Password = "password123" };
+
+        var command = PrepareCommand(createUserDto);
+
         var result = await Handler.Handle(command, CancellationToken.None);
+
         result.Should().BeOfType<OkObjectResult>();
         var okResult = result as OkObjectResult;
         okResult.Should().NotBeNull();

@@ -32,42 +32,45 @@ public class MappingValidationBehavior<TRequest, TResponse>
                 _logger.LogDebug("Validating mapping for DTO {DtoType}",
                                  dto.GetType().Name);
 
-                // Проверяем, является ли TResponse обобщенным типом
                 if (!typeof(TResponse).IsGenericType)
                 {
-                    _logger.LogWarning("Skipping mapping validation for " +
-                                       "non-generic TResponse.");
+                    _logger.LogDebug("Skipping mapping validation for " +
+                                     "non-generic TResponse.");
                     continue;
                 }
 
                 var targetType =
                     typeof(TResponse).GetGenericArguments().FirstOrDefault();
-                if (targetType == null)
+                if (targetType == null || targetType == typeof(IActionResult))
                 {
-                    _logger.LogWarning(
-                        "Target type for mapping not found. Skipping.");
+                    _logger.LogDebug("Skipping mapping validation for target " +
+                                     "type {TargetType}.",
+                                     targetType?.Name ?? "Unknown");
                     continue;
                 }
 
                 try
                 {
-                    var mappedObject =
-                        _mapper.Map(value, value.GetType(), targetType);
-                    if (mappedObject == null)
-                    {
-                        _logger.LogError(
-                            "Mapping failed: {DtoType} to {TargetType}",
-                            value.GetType().Name, targetType.Name);
-                        throw new InvalidOperationException(
-                            $"Mapping from {value.GetType().Name} to {targetType.Name} resulted in null.");
-                    }
+                    _mapper.Map(value, value.GetType(), targetType);
+                }
+                catch (AutoMapperMappingException ex)
+                {
+                    _logger.LogError(
+                        ex,
+                        "No mapping configuration found or mapping failed " +
+                        "for {SourceType} -> {TargetType}.",
+                        value.GetType().Name, targetType.Name);
+                    throw new InvalidOperationException(
+                        $"Mapping validation failed for {value.GetType().Name} -> {targetType.Name}",
+                        ex);
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex,
-                                     "Error during mapping in pipeline for " +
-                                         "{DtoType} -> {TargetType}",
-                                     value.GetType().Name, targetType.Name);
+                    _logger.LogError(
+                        ex,
+                        "Unexpected error during mapping validation for " +
+                        "{SourceType} -> {TargetType}.",
+                        value.GetType().Name, targetType.Name);
                     throw;
                 }
             }

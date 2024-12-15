@@ -4,15 +4,16 @@ using Shared.Models;
 
 namespace Shared.Dtos.Users;
 
-public class UserDto : BaseDto
+public class UpdateUserDto : IDto
 {
+    public int Id { get; set; }
     public string Email { get; set; } = string.Empty;
     public string Password { get; set; } = string.Empty;
 }
 
-public class UserDtoValidator : AbstractValidator<UserDto>
+public class UpdateDtoValidator : AbstractValidator<UpdateUserDto>
 {
-    public UserDtoValidator(IDbValidator dbValidator)
+    public UpdateDtoValidator(IDbValidator dbValidator)
     {
         RuleFor(x => x.Email)
             .NotEmpty()
@@ -25,9 +26,8 @@ public class UserDtoValidator : AbstractValidator<UserDto>
             .WithMessage("Email already in use.");
 
         RuleFor(x => x.Password)
-            .NotEmpty()
-            .WithMessage("Password is required.")
             .MinimumLength(6)
-            .WithMessage("Password must be at least 6 characters long.");
+            .WithMessage("Password must be at least 6 characters long.")
+            .When(x => !string.IsNullOrEmpty(x.Password));
     }
 }

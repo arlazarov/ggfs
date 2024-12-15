@@ -1,10 +1,7 @@
 using AutoMapper;
 using DataLibrary;
 using MediatR;
-using Microsoft.AspNetCore.Mvc;
 using Shared.Models;
-using Tests;
-using FluentAssertions;
 using Application.Common;
 
 public abstract class BaseCommandHandlerTests<THandler, TCommand, TEntity>
@@ -14,7 +11,7 @@ public abstract class BaseCommandHandlerTests<THandler, TCommand, TEntity>
 {
     protected readonly IMapper Mapper;
     protected readonly AppDbContext DbContext;
-    protected readonly THandler Handler;
+    protected THandler Handler;
 
     protected BaseCommandHandlerTests(
         Func<AppDbContext, IMapper, THandler> createHandler,
@@ -22,6 +19,7 @@ public abstract class BaseCommandHandlerTests<THandler, TCommand, TEntity>
     {
         DbContext =
             DbContextHelper.CreateInMemoryDbContext(Guid.NewGuid().ToString());
+
         configureDb?.Invoke(DbContext);
         Mapper = CreateMapper();
         Handler = createHandler(DbContext, Mapper);
@@ -34,7 +32,6 @@ public abstract class BaseCommandHandlerTests<THandler, TCommand, TEntity>
             cfg =>
             {
                 cfg.AddMaps(typeof(MappingProfile).Assembly);
-
                 additionalConfig?.Invoke(cfg);
             });
 
@@ -57,5 +54,12 @@ public abstract class BaseCommandHandlerTests<THandler, TCommand, TEntity>
         savedEntity.Should().NotBeNull(
             $"Entity of type {typeof(TEntity).Name} with ID {entityId} was not found.");
         assertions(savedEntity!);
+    }
+
+    protected TEntity AddToDb(TEntity entity)
+    {
+        DbContext.Set<TEntity>().Add(entity);
+        DbContext.SaveChanges();
+        return entity;
     }
 }

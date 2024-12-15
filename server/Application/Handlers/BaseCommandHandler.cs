@@ -15,19 +15,18 @@ public abstract class BaseCommandHandler<TCommand>
 
     public abstract Task<IActionResult> Handle(
         TCommand request, CancellationToken cancellationToken);
+
     protected TDestination Map<TDestination>(object source)
     {
+        if (source is IActionResult)
+        {
+            throw new InvalidOperationException("Cannot map IActionResult.");
+        }
         return Mapper.Map<TDestination>(source)!;
     }
 
-    protected async Task SaveEntityAsync<TEntity>(
-        TEntity entity, CancellationToken cancellationToken)
-        where TEntity : class
-    {
-        DbContext.Set<TEntity>().Add(entity);
-        await DbContext.SaveChangesAsync(cancellationToken);
-    }
     protected IActionResult Ok(object value) => new OkObjectResult(value);
+    protected IActionResult Ok() => new OkResult();
     protected IActionResult BadRequest(string message) =>
         new BadRequestObjectResult(message);
     protected IActionResult NotFound(string message) =>

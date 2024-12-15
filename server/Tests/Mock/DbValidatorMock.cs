@@ -1,4 +1,3 @@
-using Moq;
 using Shared.Interfaces;
 
 namespace Tests.Mocks;

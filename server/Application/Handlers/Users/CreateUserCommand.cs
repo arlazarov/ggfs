@@ -3,7 +3,7 @@ using Shared.Dtos.Users;
 
 namespace Application.Users;
 
-public record CreateUserCommand(UserDto Dto) : IRequest<IActionResult>;
+public record CreateUserCommand(CreateUserDto Dto) : IRequest<IActionResult>;
 
 public class CreateUserCommandHandler : BaseCommandHandler<CreateUserCommand>
 {
@@ -16,12 +16,12 @@ public class CreateUserCommandHandler : BaseCommandHandler<CreateUserCommand>
     public override async Task<IActionResult> Handle(
         CreateUserCommand request, CancellationToken cancellationToken)
     {
-
         var user = Map<User>(request.Dto);
         user.HashedPassword =
             _passwordHasher.HashPassword(user, request.Dto.Password);
 
-        await SaveEntityAsync(user, cancellationToken);
+        await DbContext.Users.AddAsync(user, cancellationToken);
+        await DbContext.SaveChangesAsync(cancellationToken);
 
         return Ok(user.Id);
     }

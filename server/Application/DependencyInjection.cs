@@ -15,6 +15,7 @@ public static partial class DependencyInjection
     public static IServiceCollection AddApplication(
         this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddLogging();
         services.AddMediatR(Assembly.GetExecutingAssembly());
         services.AddValidatorsFromAssembly(typeof(UserDtoValidator).Assembly);
         services.AddTransient(typeof(IPipelineBehavior<, >),

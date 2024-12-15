@@ -1,48 +1,34 @@
 using DataLibrary;
-using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace Tests;
+namespace Tests.Mocks;
 
 public static class DbContextHelper
 {
-    public static AppDbContext CreateInMemoryDbContext(
-        string dbName, Action<AppDbContext>? seedData = null)
+    public static AppDbContext CreateInMemoryDbContext(string? dbName = null)
     {
-        var options = new DbContextOptionsBuilder<AppDbContext>()
-                          .UseInMemoryDatabase(dbName)
-                          .Options;
+        var options =
+            new DbContextOptionsBuilder<AppDbContext>()
+                .UseInMemoryDatabase(dbName ?? Guid.NewGuid().ToString())
+                .Options;
 
-        var dbContext = new AppDbContext(options);
-
-        seedData?.Invoke(dbContext);
-
-        return dbContext;
+        return new AppDbContext(options);
     }
 }
+
 public class TestDatabaseFixture : IDisposable
 {
     public AppDbContext DbContext { get; }
 
     public TestDatabaseFixture()
     {
-        DbContext = DbContextHelper.CreateInMemoryDbContext(
-            "SharedDatabase",
-            db =>
-            {
-                db.Users.Add(new User { Id = 1, Email = "user1@test.com",
-                                        HashedPassword = "1234" });
-                db.Users.Add(new User { Id = 2, Email = "uesr2@test.com",
-                                        HashedPassword = "1234" });
-                db.SaveChanges();
-            });
+        DbContext =
+            DbContextHelper.CreateInMemoryDbContext(Guid.NewGuid().ToString());
     }
 
     public void Dispose()
     {
-        DbContext.ChangeTracker.Clear();
-        DbContext.Users.RemoveRange(DbContext.Users);
-        DbContext.SaveChanges();
+        DbContext.Database.EnsureDeleted();
         DbContext.Dispose();
     }
 }
