@@ -1,0 +1,17 @@
+@rendermode InteractiveServer
+
+<div class="menu-toggle @(IsMenuOpen ? "open" : "")" @onclick="Toggle">
+  <span class="line1"></span>
+  <span class="line2"></span>
+  <span class="line3"></span>
+  <span class="line4"></span>
+</div>
+
+@code {
+	[Parameter] public bool IsMenuOpen { get; set; }
+	[Parameter] public EventCallback<bool> ToggleChange { get; set; }
+	private async Task Toggle()
+	{
+		await ToggleChange.InvokeAsync();
+	}
+}

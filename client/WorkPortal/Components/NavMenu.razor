@@ -1,0 +1,24 @@
+﻿<nav class="@(IsMenuOpen ? "open" : "")">
+  <ul>
+    <h3>Dispatch</h3>
+    <li>Orders</li>
+    <li>Trips</li>
+  </ul>
+  <ul>
+    <h3>Control Panel</h3>
+    <li>Drivers</li>
+    <li>Trucks</li>
+    <li>Trailers</li>
+    <li>Employees</li>
+  </ul>
+  <ul>
+    <h3>Safety</h3>
+  </ul>
+  <ul>
+    <h3>Maintanance</h3>
+  </ul>
+</nav>
+
+@code {
+	[Parameter] public bool IsMenuOpen { get; set; }
+}

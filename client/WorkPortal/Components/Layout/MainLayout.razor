@@ -1,0 +1,23 @@
+﻿@inherits LayoutComponentBase
+
+<div class="main-layout">
+  <div class="top-container">
+    <div class="logo">GG Freight Services</div>
+	<MenuToggle IsMenuOpen="IsMenuOpen" ToggleChange="ToggleMenu"/>
+  </div>
+    <div class="nav-menu @(IsMenuOpen ? "open" : "")">
+      <NavMenu IsMenuOpen="IsMenuOpen" />
+    </div>
+    <main>
+      <div class="action-menu"></div>
+      <article>@Body</article>
+    </main>
+</div>
+
+@code{
+	private bool IsMenuOpen{ get; set; } = false;
+	private void ToggleMenu()
+	{
+		IsMenuOpen = !IsMenuOpen;
+	}
+}

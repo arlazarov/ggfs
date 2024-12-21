@@ -1,0 +1,37 @@
+:root {
+	--bp-sm: 400px;
+
+	--fs-100: 0.75rem;
+	--fs-200: 0.875rem;
+	--fs-300: 1rem;
+	--fs-400: 1.125rem;
+	--fs-500: 1.25rem;
+	--fs-600: 1.5rem;
+	--fs-700: 1.75rem;
+	--fs-800: 2rem;
+	--fs-900: 2.25rem;
+
+	--sp-100: 4px;
+	--sp-200: 8px;
+	--sp-300: 12px;
+	--sp-400: 16px;
+	--sp-500: 24px;
+	--sp-600: 32px;
+	--sp-700: 40px;
+	--sp-800: 48px;
+	--sp-900: 64px;
+
+	--text-color: #000000;
+	--bg-color: #ffffff;
+	--sidebar-color: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+	--top-row-bg-color: #f7f7f7;
+	--top-row-border-color:1px solid #d6d5d5;
+}
+
+body {
+	padding: 0px;
+	margin: 0px;
+	height: 100vh;
+	align-items: stretch;
+	justify-items: stretch;
+}

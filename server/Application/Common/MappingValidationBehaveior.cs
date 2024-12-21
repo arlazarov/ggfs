@@ -3,21 +3,15 @@ using Shared.Models;
 
 namespace Application.Common;
 
-public class MappingValidationBehavior<TRequest, TResponse>
+public class MappingValidationBehavior<TRequest, TResponse>(
+    IMapper mapper,
+    ILogger<MappingValidationBehavior<TRequest, TResponse>> logger)
     : IPipelineBehavior<TRequest, TResponse>
     where TRequest : IRequest<TResponse>
 {
-    private readonly IMapper _mapper;
+    private readonly IMapper _mapper = mapper;
     private readonly ILogger<MappingValidationBehavior<TRequest, TResponse>>
-        _logger;
-
-    public MappingValidationBehavior(
-        IMapper mapper,
-        ILogger<MappingValidationBehavior<TRequest, TResponse>> logger)
-    {
-        _mapper = mapper;
         _logger = logger;
-    }
 
     public async Task<TResponse> Handle(TRequest request,
                                         RequestHandlerDelegate<TResponse> next,
@@ -44,7 +38,7 @@ public class MappingValidationBehavior<TRequest, TResponse>
                 if (targetType == null || targetType == typeof(IActionResult))
                 {
                     _logger.LogDebug("Skipping mapping validation for target " +
-                                     "type {TargetType}.",
+                                         "type {TargetType}.",
                                      targetType?.Name ?? "Unknown");
                     continue;
                 }
@@ -58,7 +52,7 @@ public class MappingValidationBehavior<TRequest, TResponse>
                     _logger.LogError(
                         ex,
                         "No mapping configuration found or mapping failed " +
-                        "for {SourceType} -> {TargetType}.",
+                            "for {SourceType} -> {TargetType}.",
                         value.GetType().Name, targetType.Name);
                     throw new InvalidOperationException(
                         $"Mapping validation failed for {value.GetType().Name} -> {targetType.Name}",
@@ -69,7 +63,7 @@ public class MappingValidationBehavior<TRequest, TResponse>
                     _logger.LogError(
                         ex,
                         "Unexpected error during mapping validation for " +
-                        "{SourceType} -> {TargetType}.",
+                            "{SourceType} -> {TargetType}.",
                         value.GetType().Name, targetType.Name);
                     throw;
                 }

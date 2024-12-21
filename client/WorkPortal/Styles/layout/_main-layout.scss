@@ -1,0 +1,62 @@
+@use '../base' as *;
+
+.main-layout {
+  position: relative;
+  display: grid;
+  grid-template-rows: 50px 50px 1fr;
+  height: 100vh;
+
+  .top-container {
+    z-index: 1;
+    position: sticky;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: hsl(225, 80%, 15%);
+
+    .logo {
+      color: clr(bg, primary);
+      font-size: fs(400);
+      font-weight: bold;
+      padding: pg(300);
+    }
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 50px;
+    bottom: 0;
+    width: 100vw;
+    background-image: clr(bg, nav-menu);
+    background-attachment: scroll;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: scroll;
+    transform-origin: top;
+    transform: scaleY(0);
+    transition: transform 0.2s ease-in-out;
+
+    &.open {
+      transform: scaleY(1);
+      transition: transform 0.2s ease-in-out;
+    }
+  }
+
+  .action-menu {
+    background-color: red;
+    height: 50px;
+  }
+
+  @media (min-width: 600px) {
+
+    // .page{
+    // 	display:grid;
+    // 	grid-template-columns: 200px 1fr;
+    // 	grid-template-rows: 50px 1fr;
+    // }
+    .nav-menu {
+      transition: none;
+    }
+  }
+
+}

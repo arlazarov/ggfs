@@ -14,4 +14,8 @@ public class UsersController : BaseController
     [HttpPut]
     public async Task<IActionResult> UpdateUser([FromBody] UpdateUserDto dto) =>
         await Mediator.Send(new UpdateUserCommand(dto));
+
+    [HttpDelete]
+    public async Task<IActionResult> DeleteUser([FromBody] int UserId) =>
+        await Mediator.Send(new DeleteUserCommand(UserId));
 }

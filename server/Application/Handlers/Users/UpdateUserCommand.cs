@@ -6,23 +6,21 @@ namespace Application.Users;
 
 public record UpdateUserCommand(UpdateUserDto Dto) : IRequest<IActionResult>;
 
-public class UpdateUserCommandHandler : BaseCommandHandler<UpdateUserCommand>
+public class UpdateUserCommandHandler(IAppDbContext dbContext, IMapper mapper,
+                                      IPasswordHasher<User> passwordHasher)
+    : BaseCommandHandler<UpdateUserCommand>(dbContext, mapper)
 {
-    private readonly IPasswordHasher<User> _passwordHasher;
-
-    public UpdateUserCommandHandler(IAppDbContext dbContext, IMapper mapper,
-                                    IPasswordHasher<User> passwordHasher)
-        : base(dbContext, mapper) => _passwordHasher = passwordHasher;
+    private readonly IPasswordHasher<User> _passwordHasher = passwordHasher;
 
     public override async Task<IActionResult> Handle(
         UpdateUserCommand request, CancellationToken cancellationToken)
     {
         var user = await DbContext.Users.FirstOrDefaultAsync(
-            x => x.Id == request.Dto.Id);
+            x => x.Id == request.Dto.Id, cancellationToken: cancellationToken);
         if (user is null)
             return new NotFoundResult();
 
-        if (!String.IsNullOrWhiteSpace(request.Dto.Password))
+        if (!string.IsNullOrWhiteSpace(request.Dto.Password))
             user.HashedPassword =
                 _passwordHasher.HashPassword(user, request.Dto.Password);
 

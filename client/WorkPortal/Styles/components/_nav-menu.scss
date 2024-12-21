@@ -1,0 +1,46 @@
+@use "../base" as *;
+
+.nav-menu {
+  nav {
+    font-size: fs(300);
+    display: flex;
+    flex-direction: column;
+    gap: pg(100);
+    opacity: 0;
+    transition: opacity 0.1s ease-in-out;
+
+    &.open {
+      opacity: 1;
+      transition: opacity 0.2s ease-in-out 0.1s;
+    }
+
+    h3 {
+      font-size: fs(300);
+      font-weight: bold;
+      padding-left: pg(100);
+      margin: pg(300);
+      color: clr(text, nav-menu-title);
+    }
+
+    ul {
+      padding: 0px;
+      margin: 0px;
+      list-style-type: none;
+    }
+
+    li {
+      color: clr(text, nav-menu-items);
+      text-decoration: none;
+      margin: pg(300);
+      padding: pg(200) pg(300);
+      box-shadow: 0 0 0 0.005rem white, 0 0 0 0.01rem #258cfb;
+      cursor: pointer;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 0 0 0.01rem white, 0 0 0 0.02rem #258cfb;
+        transition: background-color 0.3s, box-shadow 0.3s;
+      }
+    }
+  }
+}

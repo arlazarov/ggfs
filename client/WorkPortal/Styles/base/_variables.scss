@@ -1,0 +1,21 @@
+$colors: (
+  text:(primary: #000000,
+    nav-menu-title: hsla(250, 100%, 80%, 1),
+    nav-menu-items: white,
+  ),
+  bg:(primary: #ffffff,
+    action-menu: #3a0647,
+    nav-menu: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%),
+  )
+);
+
+
+$font-base: 0.8rem;
+$padding-base: 0.8rem;
+$scale-font: 1.333;
+$scale-padding: 1.333;
+$media-scale: 1.05;
+
+$breakpoints: (
+  sm: 600px,
+);

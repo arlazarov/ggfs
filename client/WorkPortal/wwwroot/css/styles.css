@@ -1,0 +1,215 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css?family=Material+Icons|Material+Icons+Outlined|Material+Icons+Two+Tone|Material+Icons+Round|Material+Icons+Sharp");
+* {
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+  --clr-text-primary: #000000;
+  --clr-text-nav-menu-title: hsl(250, 100%, 80%);
+  --clr-text-nav-menu-items: white;
+  --clr-bg-primary: #ffffff;
+  --clr-bg-action-menu: #3a0647;
+  --clr-bg-nav-menu: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+  --scale-fs: 1.333;
+  --fs-50: calc(var(--fs-100) / 2);
+  --fs-100: calc(0.8rem / var(--scale-fs));
+  --fs-200: calc(var(--fs-100) * var(--scale-fs));
+  --fs-300: calc(var(--fs-200) * var(--scale-fs));
+  --fs-400: calc(var(--fs-300) * var(--scale-fs));
+  --fs-500: calc(var(--fs-400) * var(--scale-fs));
+  --fs-600: calc(var(--fs-500) * var(--scale-fs));
+  --fs-700: calc(var(--fs-600) * var(--scale-fs));
+  --fs-800: calc(var(--fs-700) * var(--scale-fs));
+  --fs-900: calc(var(--fs-800) * var(--scale-fs));
+  --scale-pg: 1.333;
+  --pg-50: calc(var(--pg-100) / 2);
+  --pg-100: calc(0.8rem / var(--scale-pg));
+  --pg-200: calc(var(--pg-100) * var(--scale-pg));
+  --pg-300: calc(var(--pg-200) * var(--scale-pg));
+  --pg-400: calc(var(--pg-300) * var(--scale-pg));
+  --pg-500: calc(var(--pg-400) * var(--scale-pg));
+  --pg-600: calc(var(--pg-500) * var(--scale-pg));
+  --pg-700: calc(var(--pg-600) * var(--scale-pg));
+  --pg-800: calc(var(--pg-700) * var(--scale-pg));
+  --pg-900: calc(var(--pg-800) * var(--scale-pg));
+}
+@media only screen and (min-width: 600px) {
+  * {
+    --scale-fs: 1.333;
+    --fs-50: calc(var(--fs-100) / 2);
+    --fs-100: calc(0.84rem / var(--scale-fs));
+    --fs-200: calc(var(--fs-100) * var(--scale-fs));
+    --fs-300: calc(var(--fs-200) * var(--scale-fs));
+    --fs-400: calc(var(--fs-300) * var(--scale-fs));
+    --fs-500: calc(var(--fs-400) * var(--scale-fs));
+    --fs-600: calc(var(--fs-500) * var(--scale-fs));
+    --fs-700: calc(var(--fs-600) * var(--scale-fs));
+    --fs-800: calc(var(--fs-700) * var(--scale-fs));
+    --fs-900: calc(var(--fs-800) * var(--scale-fs));
+    --scale-pg: 1.333;
+    --pg-50: calc(var(--pg-100) / 2);
+    --pg-100: calc(0.84rem / var(--scale-pg));
+    --pg-200: calc(var(--pg-100) * var(--scale-pg));
+    --pg-300: calc(var(--pg-200) * var(--scale-pg));
+    --pg-400: calc(var(--pg-300) * var(--scale-pg));
+    --pg-500: calc(var(--pg-400) * var(--scale-pg));
+    --pg-600: calc(var(--pg-500) * var(--scale-pg));
+    --pg-700: calc(var(--pg-600) * var(--scale-pg));
+    --pg-800: calc(var(--pg-700) * var(--scale-pg));
+    --pg-900: calc(var(--pg-800) * var(--scale-pg));
+  }
+}
+
+:root {
+  margin: 0;
+  padding: 0;
+  font-size: var(--fs-200);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: none;
+  -moz-text-size-adjust: none;
+  -ms-text-size-adjust: none;
+}
+
+html * {
+  max-height: 1000000px;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+}
+
+.main-layout {
+  position: relative;
+  display: grid;
+  grid-template-rows: 50px 50px 1fr;
+  height: 100vh;
+}
+.main-layout .top-container {
+  z-index: 1;
+  position: sticky;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: hsl(225, 80%, 15%);
+}
+.main-layout .top-container .logo {
+  color: #ffffff;
+  font-size: var(--fs-400);
+  font-weight: bold;
+  padding: var(--pg-300);
+}
+.main-layout .nav-menu {
+  position: absolute;
+  top: 50px;
+  bottom: 0;
+  width: 100vw;
+  background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+  background-attachment: scroll;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: scroll;
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 0.2s ease-in-out;
+}
+.main-layout .nav-menu.open {
+  transform: scaleY(1);
+  transition: transform 0.2s ease-in-out;
+}
+.main-layout .action-menu {
+  background-color: red;
+  height: 50px;
+}
+@media (min-width: 600px) {
+  .main-layout .nav-menu {
+    transition: none;
+  }
+}
+
+.nav-menu nav {
+  font-size: var(--fs-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pg-100);
+  opacity: 0;
+  transition: opacity 0.1s ease-in-out;
+}
+.nav-menu nav.open {
+  opacity: 1;
+  transition: opacity 0.2s ease-in-out 0.1s;
+}
+.nav-menu nav h3 {
+  font-size: var(--fs-300);
+  font-weight: bold;
+  padding-left: var(--pg-100);
+  margin: var(--pg-300);
+  color: hsl(250, 100%, 80%);
+}
+.nav-menu nav ul {
+  padding: 0px;
+  margin: 0px;
+  list-style-type: none;
+}
+.nav-menu nav li {
+  color: white;
+  text-decoration: none;
+  margin: var(--pg-300);
+  padding: var(--pg-200) var(--pg-300);
+  box-shadow: 0 0 0 0.005rem white, 0 0 0 0.01rem #258cfb;
+  cursor: pointer;
+}
+.nav-menu nav li:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 0.01rem white, 0 0 0 0.02rem #258cfb;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.menu-toggle {
+  width: 2rem;
+  height: 1.3rem;
+  position: relative;
+  cursor: pointer;
+  margin: var(--pg-400);
+}
+.menu-toggle span {
+  position: absolute;
+  border-radius: 0px;
+  background: white;
+  height: 3.5px;
+  width: 100%;
+  left: 50%;
+  transition: transform 0.2s ease-in-out, width 0.2s ease-in-out, top 0.2s ease-in-out;
+}
+.menu-toggle span:nth-child(1), .menu-toggle span:nth-child(2) {
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+.menu-toggle span:nth-child(3) {
+  top: 0%;
+  transform: translate(-50%, 0%);
+}
+.menu-toggle span:nth-child(4) {
+  top: 100%;
+  transform: translate(-50%, -100%);
+}
+.menu-toggle.open span:nth-child(1) {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.menu-toggle.open span:nth-child(2) {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.menu-toggle.open span:nth-child(3), .menu-toggle.open span:nth-child(4) {
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 0%;
+}
+@media only screen and (min-width: 600px) {
+  .menu-toggle {
+    display: none;
+  }
+  .menu-toggle span {
+    transition: none;
+  }
+}
+
+/*# sourceMappingURL=styles.css.map */

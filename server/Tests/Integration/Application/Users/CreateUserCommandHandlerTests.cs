@@ -23,24 +23,27 @@ public class CreateUserCommandHandlerTests
     }
 
     [Fact]
-    public async Task Handle_ShouldReturnSuccess_WhenValidDataProvided()
+    public async Task
+    Handle_ShouldReturnSuccessAndAddUserToDatabase_WhenValidDataProvided()
     {
         _passwordHasherMock
-            .Setup(hasher =>
-                       hasher.HashPassword(It.IsAny<User>(), "password123"))
+            .Setup(h => h.HashPassword(It.IsAny<User>(), "password123"))
             .Returns("hashed_password");
 
-        var createUserDto = new CreateUserDto { Email = "test@example.com",
-                                                Password = "password123" };
-
-        var command = PrepareCommand(createUserDto);
+        var command = new CreateUserCommand(
+            new CreateUserDto { Email = "test@example.com",
+                                Password = "password123" });
 
         var result = await Handler.Handle(command, CancellationToken.None);
 
         result.Should().BeOfType<OkObjectResult>();
-        var okResult = result as OkObjectResult;
-        okResult.Should().NotBeNull();
-        var returnedId = (int)okResult!.Value!;
-        returnedId.Should().BeGreaterThan(0);
+        var returnedId = ((OkObjectResult)result).Value as int ? ;
+        returnedId.Should().NotBeNull().And.BeGreaterThan(0);
+
+        var createdUser =
+            DbContext.Users.FirstOrDefault(u => u.Email == "test@example.com");
+        createdUser.Should().NotBeNull();
+        createdUser!.Email.Should().Be("test@example.com");
+        createdUser.HashedPassword.Should().Be("hashed_password");
     }
 }

@@ -25,65 +25,61 @@ public class UpdateUserCommandHandlerTests
     [Fact]
     public async Task Handle_ShouldReturnNotFound_WhenUserDoesNotExist()
     {
-        var updateUserDto =
-            new UpdateUserDto { Id = 999, Email = "notfound@test.com" };
-        var command = PrepareCommand(updateUserDto);
-        var result = await Handler.Handle(command, CancellationToken.None);
-        result.Should().BeOfType<NotFoundResult>();
+        var command = PrepareCommand(
+            new UpdateUserDto { Id = 999, Email = "notfound@test.com" });
+
+        (await Handler.Handle(command, CancellationToken.None))
+            .Should()
+            .BeOfType<NotFoundResult>();
     }
 
     [Fact]
     public async Task Handle_ShouldUpdatePassword_WhenPasswordProvided()
     {
-        var existingUser =
-            AddToDb(new User { Id = 1, Email = "test@example.com",
-                               HashedPassword = "hashed_password" });
+        var user = AddToDb(new User { Id = 1, Email = "test@example.com",
+                                      HashedPassword = "old_hash" });
 
-        var updateUserDto = new UpdateUserDto { Id = existingUser.Id,
-                                                Email = "updated@example.com",
-                                                Password = "new_password123" };
+        _passwordHasherMock.Setup(h => h.HashPassword(user, "new_password"))
+            .Returns("new_hash");
 
-        _passwordHasherMock
-            .Setup(hasher =>
-                       hasher.HashPassword(existingUser, "new_password123"))
-            .Returns("hashed_new_password");
+        var command = PrepareCommand(
+            new UpdateUserDto { Id = 1, Email = "new@example.com",
+                                Password = "new_password" });
 
-        var command = PrepareCommand(updateUserDto);
+        (await Handler.Handle(command, CancellationToken.None))
+            .Should()
+            .BeOfType<OkResult>();
 
-        var result = await Handler.Handle(command, CancellationToken.None);
+        DbContext.Users.First(u => u.Id == 1)
+            .Should()
+            .BeEquivalentTo(new { Id = 1, Email = "new@example.com",
+                                  HashedPassword = "new_hash" });
 
-        result.Should().BeOfType<OkResult>();
-        var updatedUser = DbContext.Users.First(u => u.Id == existingUser.Id);
-        updatedUser.Email.Should().Be("updated@example.com");
-        updatedUser.HashedPassword.Should().Be("hashed_new_password");
-
-        _passwordHasherMock.Verify(
-            hasher => hasher.HashPassword(existingUser, "new_password123"),
-            Times.Once);
+        _passwordHasherMock.Verify(h => h.HashPassword(user, "new_password"),
+                                   Times.Once);
     }
 
     [Fact]
     public async Task Handle_ShouldNotUpdatePassword_WhenPasswordNotProvided()
     {
-        var existingUser =
-            AddToDb(new User { Id = 1, Email = "test@example.com",
-                               HashedPassword = "old_hashed_password" });
+        var user = AddToDb(new User { Id = 1, Email = "test@example.com",
+                                      HashedPassword = "old_hash" });
 
-        var updateUserDto =
-            new UpdateUserDto { Id = existingUser.Id,
-                                Email = "updated@example.com", Password = "" };
+        var command = PrepareCommand(
+            new UpdateUserDto { Id = 1, Email = "new@example.com",
+                                Password = "" });
 
-        var command = PrepareCommand(updateUserDto);
+        (await Handler.Handle(command, CancellationToken.None))
+            .Should()
+            .BeOfType<OkResult>();
 
-        var result = await Handler.Handle(command, CancellationToken.None);
-
-        result.Should().BeOfType<OkResult>();
-        var updatedUser = DbContext.Users.First(u => u.Id == existingUser.Id);
-        updatedUser.Email.Should().Be("updated@example.com");
-        updatedUser.HashedPassword.Should().Be("old_hashed_password");
+        DbContext.Users.First(u => u.Id == 1)
+            .Should()
+            .BeEquivalentTo(new { Id = 1, Email = "new@example.com",
+                                  HashedPassword = "old_hash" });
 
         _passwordHasherMock.Verify(
-            hasher => hasher.HashPassword(It.IsAny<User>(), It.IsAny<string>()),
+            h => h.HashPassword(It.IsAny<User>(), It.IsAny<string>()),
             Times.Never);
     }
 }

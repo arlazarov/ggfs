@@ -1,17 +1,12 @@
 namespace Application;
 
-public abstract class BaseCommandHandler<TCommand>
+public abstract class BaseCommandHandler<TCommand>(IAppDbContext dbContext,
+                                                   IMapper mapper)
     : IRequestHandler<TCommand, IActionResult>
     where TCommand : IRequest<IActionResult>
 {
-    protected readonly IAppDbContext DbContext;
-    protected readonly IMapper Mapper;
-
-    protected BaseCommandHandler(IAppDbContext dbContext, IMapper mapper)
-    {
-        DbContext = dbContext;
-        Mapper = mapper;
-    }
+    protected readonly IAppDbContext DbContext = dbContext;
+    protected readonly IMapper Mapper = mapper;
 
     public abstract Task<IActionResult> Handle(
         TCommand request, CancellationToken cancellationToken);
